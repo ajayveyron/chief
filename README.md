@@ -1,50 +1,59 @@
-# Welcome to your Expo app 👋
+# Chief – Your AI Executive Assistant
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Chief is a voice-first AI assistant built for busy founders, CXOs, and operators. Whether you're on a commute, having lunch, or in between meetings, Chief gives you quick, actionable insights without needing a screen.
 
-## Get started
+## 🧠 What It Does
 
-1. Install dependencies
+Chief connects with your key work tools – Slack, Gmail, and Calendar – and turns scattered updates into a focused voice brief. You can talk to Chief like you would to your Chief of Staff. It listens, understands, summarizes, and suggests – all in natural, human-like speech.
 
-   ```bash
-   npm install
-   ```
+## 🎯 Core Features (v1)
 
-2. Start the app
+- **Voice-First Interface**: One big button. Tap to talk, and Chief responds naturally.
+- **Gmail Integration**: Summarizes unread emails, drafts replies.
+- **Slack Integration**: Reads important messages, suggests responses.
+- **Calendar Integration**: Summarizes your day, books/reschedules meetings.
+- **Context Awareness**: Understand context about user's contacts, projects they are working on, writign style etc
 
-   ```bash
-   npx expo start
-   ```
+## ⚙️ Tech Stack
 
-In the output, you'll find options to open the app in a
+- **Frontend**: React
+- **Backend**: Supabase (Edge Functions, DB), Node.js
+- **LLM Orchestration**: OpenAI + Custom Prompt Engine
+- **Speech Layer**: ElevenLabs
+- **Auth**: Supabase Auth
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🧪 Beta Mode
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Chief is currently in private beta. Users are onboarded manually and integrations are authenticated via OAuth for Gmail, Slack, and Google Calendar.
 
-## Get a fresh project
+## 🗂️ Folder Structure
 
-When you're ready, run:
+/src
+/components → UI components
+/integrations → Gmail, Calendar connectors
+/llm → Prompt generation, response orchestration
+/utils → Helper functions
+App.tsx → Main voice interface logic
 
-```bash
-npm run reset-project
-```
+## 🧩 Integration Flow (Simplified)
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+1. **OAuth Auth** → Connect Gmail, Slack, Calendar
+2. **Pull Raw Data** → Via Supabase Edge Functions
+3. **Summarize + Normalize** → LLMs structure data (emails, messages, events)
+4. **Voice Orchestration** → Generates context-specific voice response
+5. **Speak** → Streamed audio sent to user
 
-## Learn more
+## 📦 Future Plans
 
-To learn more about developing your project with Expo, look at the following resources:
+- Add support for Notion, Jira, Slack, WhatsApp (via A1Base)
+- Voice commands to act on messages
+- Smart nudges (e.g., "You missed replying to that investor")
+- Android version
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 📄 License
 
-## Join the community
+MIT
 
-Join our community of developers creating universal apps.
+## 🧑‍💻 Author
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Connect with the team at [mychief.app](https://mychief.app)
